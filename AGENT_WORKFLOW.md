@@ -9,9 +9,24 @@
 - Example 1
   - Prompt: "Scaffold backend and frontend with hexagonal architecture for FuelEU assignment, include routes/comparison/cb/banking/pooling."
   - Generated output: initial folder structure, core domain models, and service classes for route/compliance logic.
+  - Snippet:
+    ```ts
+    export interface RouteRepository {
+      list(filters?: { vesselType?: string; fuelType?: string; year?: number }): Promise[Route[]];
+      setBaseline(routeId: string): Promise[void];
+    }
+    ```
 - Example 2
   - Prompt refinement: "Fix API layering issue: remove direct adapter state access from HTTP layer and expose service method."
   - Generated output: introduced `bankRecords()` in `ComplianceService` and updated `/banking/records` endpoint to call it.
+  - Snippet:
+    ```ts
+    app.get("/banking/records", async (req, res, next) => {
+      const { shipId, year } = schema.parse(req.query);
+      const data = await services.complianceService.bankRecords(shipId, year);
+      res.json(data);
+    });
+    ```
 
 ## Validation / Corrections
 
